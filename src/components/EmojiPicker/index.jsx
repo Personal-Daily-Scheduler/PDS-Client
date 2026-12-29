@@ -1,15 +1,36 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import styled from "styled-components";
 
-import Picker from "@emoji-mart/react";
+import { Picker } from "emoji-mart";
 import data from "@emoji-mart/data";
 
 function EmojiPicker({ onEmojiSelect, showEmojiPicker }) {
-  return showEmojiPicker && (
-    <EmojiPickerContainer>
-      <Picker data={data} onEmojiSelect={onEmojiSelect} />
-    </EmojiPickerContainer>
-  );
+  const containerRef = useRef(null);
+  const onEmojiSelectRef = useRef(onEmojiSelect);
+
+  useEffect(() => {
+    onEmojiSelectRef.current = onEmojiSelect;
+  }, [onEmojiSelect]);
+
+  useEffect(() => {
+    if (!showEmojiPicker) {
+      return undefined;
+    }
+
+    const container = containerRef.current;
+    const picker = new Picker({
+      data,
+      onEmojiSelect: (emoji) => onEmojiSelectRef.current(emoji),
+    });
+
+    container.appendChild(picker);
+
+    return () => {
+      container.replaceChildren();
+    };
+  }, [showEmojiPicker]);
+
+  return showEmojiPicker && <EmojiPickerContainer ref={containerRef} />;
 }
 
 const EmojiPickerContainer = styled.div`

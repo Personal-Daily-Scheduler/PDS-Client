@@ -10,6 +10,7 @@ import Tooltip from "../Tooltip";
 import EmojiPicker from "../EmojiPicker";
 import focusContentEditableTextToEnd from "../../utils/focusContentEditable";
 import textEditorUtils from "../../utils/textEditor";
+import sanitizeHtml from "../../utils/sanitizeHtml";
 import fetchPostDiary from "../../services/diary/fetchPostDiary";
 
 import useCalendarStore from "../../store/calender";
@@ -380,7 +381,7 @@ function See() {
               onKeyDown={handleKeyDown}
               onCompositionStart={handleCompositionStart}
               onCompositionEnd={handleCompositionEnd}
-              dangerouslySetInnerHTML={{ __html: text }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(text) }}
             />
           </EditorContainer>
           <EmojiPicker

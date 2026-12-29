@@ -8,6 +8,7 @@ export default defineConfig({
     setupFiles: "src/spec/setupTests.js",
     testMatch: ["./src/spec/*.spec.jsx"],
     environment: "jsdom",
+    env: { VITE_BACKEND_BASE_URI: "http://localhost:3000" },
     converage: {
       all: true,
       exclude: ["*.config.js", "*.cjs", "**/main.jsx"],

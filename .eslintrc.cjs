@@ -16,6 +16,7 @@ module.exports = {
     "no-unused-vars": "warn",
     "import/no-extraneous-dependencies": "off",
     "import/no-named-as-default": 0,
+    "import/no-unresolved": ["error", { ignore: ["^uuid$", "^vite$", "^@vitejs/plugin-react$"] }],
     "react/prop-types": "off",
     "react/button-has-type": "off",
     "react/jsx-props-no-spreading": "off",
