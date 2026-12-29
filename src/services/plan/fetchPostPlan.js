@@ -1,3 +1,4 @@
+import authFetch from "../authFetch";
 import generateApiUri from "../../utils/generateURI";
 
 const SERVER_URI = import.meta.env.VITE_BACKEND_BASE_URI;
@@ -6,7 +7,7 @@ const fetchPostPlan = async (plansObject, memberUser) => {
   const BASE_URI = generateApiUri(SERVER_URI, `users/${memberUser.userId}/diaries/${plansObject.selectedDate}/plan`);
 
   try {
-    const response = await fetch(BASE_URI, {
+    const response = await authFetch(BASE_URI, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
